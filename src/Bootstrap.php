@@ -42,6 +42,7 @@ class Bootstrap {
 				->get( Plugin::class );
 		} catch ( NotFoundExceptionInterface $e ) {
 			$error_message = sprintf(
+				/* translators: %s: error message returned while loading the plugin. */
 				esc_html__( 'Static XML sitemap plugin could not be loaded: %s', 'static-xml-sitemap' ),
 				$e->getMessage()
 			);
@@ -51,12 +52,13 @@ class Bootstrap {
 	}
 
 	private static function add_admin_notice( \WP_Error $error ): void {
-		add_action( 'admin_notices', function () use ( $error ) {
-			echo '<div class="notice notice-error is-dismissible"><p>'
-				. $error->get_error_message()
+		add_action(
+			'admin_notices',
+			function () use ( $error ) {
+				echo '<div class="notice notice-error is-dismissible"><p>'
+				. wp_kses_post( $error->get_error_message() )
 				. '</p></div>';
-		} );
+			}
+		);
 	}
-
-
 }

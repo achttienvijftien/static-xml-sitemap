@@ -47,7 +47,7 @@ class UserWatcher {
 		add_action( 'remove_user_role', [ $this, 'update_user_role' ] );
 	}
 
-	public function updated_user_meta( $meta_id, $object_id, $meta_key, $meta_value ): void {
+	public function updated_user_meta( $meta_id, $object_id, $meta_key ): void {
 		if ( ! key_exists( $meta_key, $this->meta_key_events ) ) {
 			return;
 		}
@@ -61,5 +61,4 @@ class UserWatcher {
 	public function update_user_role( int $user_id ): void {
 		$this->watcher->add_events( $user_id, self::USER_ROLES_UPDATED );
 	}
-
 }

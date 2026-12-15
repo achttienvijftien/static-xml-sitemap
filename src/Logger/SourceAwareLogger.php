@@ -9,6 +9,9 @@ namespace AchttienVijftien\Plugin\StaticXMLSitemap\Logger;
 
 use Psr\Log\LogLevel;
 
+/**
+ * Class SourceAwareLogger
+ */
 class SourceAwareLogger {
 
 	protected Logger $logger;
@@ -125,5 +128,4 @@ class SourceAwareLogger {
 	public function debug( $message, array $context = [] ) {
 		$this->logger->log( LogLevel::DEBUG, "$this->source: $message", $context );
 	}
-
 }

@@ -1,6 +1,8 @@
 <?php
 /**
+ * Indexer
  *
+ * @package AchttienVijftien\Plugin\StaticXMLSitemap\User
  */
 
 namespace AchttienVijftien\Plugin\StaticXMLSitemap\User;
@@ -34,8 +36,8 @@ class Indexer extends AbstractIndexer {
 	protected function get_sitemap_items( Sitemap $sitemap, int $count ) {
 		global $wpdb;
 
-		$last_indexed_value   = $sitemap->last_indexed_value;
-		$last_indexed_id      = $sitemap->last_indexed_id;
+		$last_indexed_value = $sitemap->last_indexed_value;
+		$last_indexed_id    = $sitemap->last_indexed_id;
 
 		$orderby = $this->get_orderby();
 		$fields  = array_unique( [ 'id', $orderby ] );
@@ -56,6 +58,7 @@ class Indexer extends AbstractIndexer {
 			$query->set_after( $orderby, $last_indexed_value, $last_indexed_id );
 		}
 
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- get_query() output built from prepared query-builder clauses.
 		return $wpdb->get_results( $query->get_query() );
 	}
 
@@ -76,5 +79,4 @@ class Indexer extends AbstractIndexer {
 	protected function after_index( int $sitemap_id, int $total_items_inserted ): void {
 		do_action( 'static_sitemap_indexed_authors', $sitemap_id, $total_items_inserted );
 	}
-
 }

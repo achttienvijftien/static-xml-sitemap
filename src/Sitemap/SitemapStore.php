@@ -148,6 +148,7 @@ class SitemapStore {
 		}
 
 		$sitemap = $wpdb->get_row(
+			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name from class property.
 			$wpdb->prepare( "SELECT * FROM $this->table WHERE id = %d", $id )
 		);
 
@@ -164,5 +165,4 @@ class SitemapStore {
 	public function invalidate_cache( int $sitemap_id ): void {
 		$this->cache->delete( $sitemap_id );
 	}
-
 }

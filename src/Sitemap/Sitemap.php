@@ -37,7 +37,8 @@ class Sitemap implements EntityInterface {
 	/**
 	 * Sitemap constructor.
 	 *
-	 * @param array|object{id: int, object_type: string, object_subtype: string, last_modified: string, last_object_id: int, last_item_index: int, last_indexed_value: mixed, last_indexed_it: int, item_count: int, status: string} $data
+	 * @param array|object{id: int, object_type: string, object_subtype: string, last_modified: string, last_object_id: int,
+	 *     last_item_index: int, last_indexed_value: mixed, last_indexed_it: int, item_count: int, status: string} $data
 	 */
 	public function __construct( $data ) {
 		$data = PropertyAccessor::create( $data );
@@ -72,15 +73,15 @@ class Sitemap implements EntityInterface {
 		$this->last_object_id  = $object->get_object_id();
 		$this->last_item_index = $object->get_item_index();
 
-		$this->item_count++;
+		++$this->item_count;
 	}
 
 	public function is_updating(): bool {
-		return $this->status === self::STATUS_UPDATING;
+		return self::STATUS_UPDATING === $this->status;
 	}
 
 	public function is_indexing(): bool {
-		return $this->status === self::STATUS_INDEXING;
+		return self::STATUS_INDEXING === $this->status;
 	}
 
 	public function __toString() {
@@ -94,7 +95,7 @@ class Sitemap implements EntityInterface {
 			case 'post':
 				return "post type $this->object_subtype";
 			case 'user':
-				return "authors";
+				return 'authors';
 			case 'term':
 				return "taxonomy $this->object_subtype";
 			default:
@@ -103,10 +104,12 @@ class Sitemap implements EntityInterface {
 	}
 
 	public static function for_object_type( string $object_type, ?string $object_subtype = null ): ?self {
-		$sitemap = new self( [
-			'object_type'    => $object_type,
-			'object_subtype' => $object_subtype,
-		] );
+		$sitemap = new self(
+			[
+				'object_type'    => $object_type,
+				'object_subtype' => $object_subtype,
+			]
+		);
 
 		return $sitemap->initialize();
 	}
@@ -118,7 +121,7 @@ class Sitemap implements EntityInterface {
 		$this->last_item_index    = null;
 		$this->last_indexed_id    = null;
 		$this->last_indexed_value = null;
-		$this->status             = Sitemap::STATUS_UNINDEXED;
+		$this->status             = self::STATUS_UNINDEXED;
 
 		return $this;
 	}
@@ -126,5 +129,4 @@ class Sitemap implements EntityInterface {
 	public function reset(): void {
 		$this->initialize();
 	}
-
 }
